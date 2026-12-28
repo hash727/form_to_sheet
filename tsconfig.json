@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "app/api/billing/checkout/route_ts_bak", "app/dashboard/page1_tsx", "app/dashboard/page2_tsx"  ],
   "exclude": ["node_modules"]
 }

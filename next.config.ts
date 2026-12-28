@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  allowedDevOrigins: ['spouse-gotten-manned.ngrok-free.dev'],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

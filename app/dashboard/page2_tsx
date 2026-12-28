@@ -1,0 +1,120 @@
+import React from "react";
+import { connection } from "next/server";
+import { auth } from "@/auth";
+import { dbConnect } from "@/lib/db";
+import { FormEndpoint } from "@/models/FormEndpoints";
+import mongoose from "mongoose";
+import NewEndpointForm from "./NewEndpointForm";
+import DeleteButton from "./DeleteButton";
+import UpgradeModal from "./UpgradeModal";
+import GoogleSheetOnBoarding from "./GoogleSheetOnboarding";
+import DynamicLiveForm from "./DynamicLiveForm";
+import EditEndpointModal from "./EditEndpointModal";
+import LiveSubmissionsTable from "./LiveSubmissionsTable";
+
+export default async function DashboardPage() {
+  await connection();
+  const session = await auth();
+
+  await dbConnect();
+  const db = mongoose.connection.db;
+
+  const userProfile = await db?.collection("users").findOne({
+    email: session?.user?.email,
+  });
+  const currentPlan = userProfile?.plan || "FREE";
+
+  const rawEndpoints = await FormEndpoint.find({
+    userId: session?.user?.id,
+  }).lean();
+
+  const endpoints = rawEndpoints.map((ep: any) => ({
+    ...ep,
+    _id: ep._id.toString(),
+    dropdownOptions: ep.dropdownOptions ? Object.fromEntries(Object.entries(ep.dropdownOptions)) : {},
+  }));
+
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-6 md:p-8 text-slate-900 font-sans">
+      <div className="max-w-6xl mx-auto">
+        <header className="flex justify-between items-center mb-6 border-b border-slate-200 pb-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">FormToSheet Console</h1>
+            <p className="text-sm text-slate-500">
+              Account: <span className="font-medium">{session?.user?.email}</span>
+            </p>
+          </div>
+        </header>
+
+        <UpgradeModal currentPlan={currentPlan} />
+
+        <GoogleSheetOnBoarding columns={endpoints[0]?.columns} />
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-1 bg-white border border-slate-200 rounded-lg p-6 shadow-sm h-fit">
+            <NewEndpointForm />
+          </div>
+
+          <div className="lg:col-span-2 space-y-6">
+            <h2 className="text-lg font-bold tracking-tight">
+              Your Active Connected Forms ({endpoints.length})
+            </h2>
+
+            {endpoints.length === 0 ? (
+              <div className="bg-white border border-dashed border-slate-200 text-center py-12 rounded-lg text-sm text-slate-400">
+                No pipeline integrations active. Follow the setup guide above to create your first form.
+              </div>
+            ) : (
+              endpoints.map((endpoint: any) => (
+                <div
+                  key={endpoint._id}
+                  className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm"
+                >
+                  <div className="flex justify-between items-start mb-2">
+                    <div>
+                      <h3 className="font-semibold text-slate-800">{endpoint.name}</h3>
+                      <p className="text-xs text-slate-400 break-all font-mono mt-0.5">
+                        {endpoint.googleAppsScriptUrl}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <EditEndpointModal endpoint={endpoint} />
+                      <DeleteButton id={endpoint._id} />
+                    </div>
+                  </div>
+
+                  <div className="flex gap-1.5 flex-wrap mt-3">
+                    {endpoint.columns.map((col: string) => (
+                      <span
+                        key={col}
+                        className="bg-slate-50 text-slate-600 text-xs px-2 py-0.5 rounded border border-slate-100 font-mono"
+                      >
+                        {col}
+                      </span>
+                    ))}
+                  </div>
+
+                  <DynamicLiveForm
+                    endpointId={endpoint._id}
+                    formName={endpoint.name}
+                    columns={endpoint.columns}
+                    dropdownOptions={endpoint.dropdownOptions}
+                    appUrl={appUrl}
+                  />
+
+                  <LiveSubmissionsTable
+                    scriptUrl={endpoint.googleAppsScriptUrl}
+                    columns={endpoint.columns}
+                    dropdownOptions={endpoint.dropdownOptions}
+                  />
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
