@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import { auth, signOut } from "@/auth";
 import UseCaseShowcase from "./UseCaseShowcase";
+import PublicOnboardingDemo from "./PublicOnboardingDemo";
 
 async function NavAuthControls() {
   const session = await auth();
@@ -113,6 +114,9 @@ export default function HomePage() {
             </a>
             <a href="#features" className="hover:text-white transition-colors">
               Features
+            </a>
+            <a href="#how-it-works" className="hover:text-white transition-colors">
+              How It Works
             </a>
             <a href="#pricing" className="hover:text-white transition-colors">
               Pricing
@@ -245,6 +249,31 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+                {/* 2.5 Interactive 4-Step Google Sheet Setup Slideshow (Emerald-Teal Theme) */}
+        <section
+          id="how-it-works"
+          className="rounded-3xl bg-gradient-to-br from-emerald-50 via-teal-50/70 to-cyan-50/50 border border-emerald-200/80 p-6 sm:p-10 space-y-6 shadow-sm"
+        >
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-emerald-600 text-white px-3 py-1 rounded-full shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-200" />
+              Setup in Under 2 Minutes
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2.5">
+              Connect Any Google Sheet in{" "}
+              <span className="bg-gradient-to-r from-emerald-700 to-teal-600 bg-clip-text text-transparent">
+                4 Simple Steps
+              </span>
+            </h2>
+            <p className="text-sm text-slate-600 mt-1.5">
+              Click through the interactive walkthrough below—or hit <strong>Auto-Play</strong>—to see how your sheet links to FormToSheet with zero external plugins.
+            </p>
+          </div>
+
+          <PublicOnboardingDemo />
+        </section>
+
 
         {/* 4. Pricing Section */}
         <section id="pricing" className="space-y-8">
