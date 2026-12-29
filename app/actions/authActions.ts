@@ -61,7 +61,7 @@ export async function requestPasswordReset(emailInput: string) {
       { $set: { resetToken, resetTokenExpiry } }
     );
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const appUrl = process.env.NEXT_APP_URL || "http://localhost:3000";
     const resetLink = `${appUrl}/reset-password?token=${resetToken}`;
     console.log(`🔑 Password Reset Link for ${email}: ${resetLink}`);
 

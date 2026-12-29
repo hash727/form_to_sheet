@@ -194,7 +194,7 @@ export default function UpgradeModal({
         },
         prefill: {
           email: data.userEmail || "",
-          method: "upi",
+          // method: "upi",
         },
         handler: async function (res: any) {
           try {
@@ -289,7 +289,7 @@ export default function UpgradeModal({
         description: `Reactivation Fee: ₹${data.feeInRupees} (Next ₹499 renewal on ${formattedEndDate || "next cycle"})`,
         prefill: { 
           email: data.userEmail || "", 
-          method: "upi" 
+          // method: "upi" 
         },
         // handler: async function (response: any) {
         //   setRetaining(false);

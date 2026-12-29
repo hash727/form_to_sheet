@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://formtosheet.in";
+const appUrl = process.env.NEXT_APP_URL || "https://formtosheet.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),

@@ -34,7 +34,7 @@ export default async function DashboardPage() {
     dropdownOptions: ep.dropdownOptions ? Object.fromEntries(Object.entries(ep.dropdownOptions)) : {},
   }));
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const appUrl = process.env.NEXT_APP_URL || "http://localhost:3000";
 
   return (
     <div className="min-h-screen bg-slate-50 p-6 md:p-8 text-slate-900 font-sans">

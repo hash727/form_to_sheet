@@ -117,7 +117,7 @@ export default async function DashboardPage() {
                   <div className="bg-slate-900 rounded-md p-3 relative mt-4">
                     <span className="text-[10px] font-mono text-slate-400 block mb-0.5 uppercase tracking-wide">Target Action Webhook Endpoint URL:</span>
                     <code className="text-xs font-mono text-emerald-400 break-all select-all">
-                      {`${process.env.NEXT_PUBLIC_APP_URL || "https://vercel.app"}/api/v1/submit/${endpoint._id.toString()}`}
+                      {`${process.env.NEXT_APP_URL || "https://vercel.app"}/api/v1/submit/${endpoint._id.toString()}`}
                     </code>
                   </div>
 
